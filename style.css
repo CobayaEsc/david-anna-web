@@ -3057,3 +3057,155 @@ body {
     padding: 1.25rem;
   }
 }
+
+/* Mobile comfort pass: keeps the published page from feeling cropped on phones. */
+@media (max-width: 720px) {
+  .cover-screen {
+    width: calc(100% - 0.75rem);
+    min-height: auto;
+    margin: 0.4rem auto 0.85rem;
+    background-size: cover;
+    background-position: center top;
+  }
+
+  .cover-inner {
+    min-height: min(680px, calc(100svh - 0.8rem));
+    padding: clamp(2rem, 8vh, 3.2rem) 0.7rem;
+  }
+
+  .cover-copy {
+    width: min(100%, 22rem);
+    padding: 0 0.25rem;
+    transform: none;
+  }
+
+  .cover-copy::before {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cover-copy h1 {
+    font-size: clamp(3rem, 15vw, 4rem);
+    line-height: 0.95;
+  }
+
+  .cover-copy .since {
+    margin-bottom: 1rem;
+    font-size: clamp(0.95rem, 4.6vw, 1.1rem);
+  }
+
+  .hero-separator {
+    width: min(13rem, 100%);
+    margin: 1rem auto;
+  }
+
+  .hero-actions {
+    width: min(100%, 20rem);
+    margin-inline: auto;
+    gap: 0.85rem;
+  }
+
+  .cover-screen .story-button,
+  .google-button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+
+  .cover-screen .story-button {
+    font-size: clamp(1.05rem, 4.8vw, 1.22rem);
+  }
+
+  .google-button {
+    gap: 0.75rem;
+    font-size: 0.98rem;
+  }
+
+  .outline-heart {
+    font-size: 1.45rem;
+  }
+
+  .private-shell {
+    width: 100%;
+    padding: 0 0.55rem 2rem;
+  }
+
+  .app-topbar {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .session-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  #usuarioActivo {
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow: hidden;
+    color: rgba(216, 195, 162, 0.86);
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .session-box .ghost-button {
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.35rem;
+    font-size: 0.86rem;
+  }
+
+  .menu-principal,
+  .pantalla {
+    padding: 0.85rem;
+  }
+
+  .section-heading h2,
+  .screen-header h2 {
+    font-size: clamp(1.55rem, 8vw, 1.9rem);
+  }
+
+  .menu-card {
+    min-height: 128px;
+    padding: 1rem 0.8rem;
+  }
+
+  .card-icon {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+
+  .menu-card span:last-child {
+    max-width: 21ch;
+    font-size: 1.02rem;
+  }
+
+  .side-panel,
+  .editor-form,
+  .playlist-panel,
+  .wheel-layout,
+  .time-panel {
+    min-width: 0;
+  }
+
+  .travel-map {
+    min-height: clamp(290px, 72vw, 360px);
+  }
+
+  .pin-mode-button {
+    left: 0.65rem;
+    right: 0.65rem;
+    width: auto;
+  }
+
+  .wheel {
+    width: min(280px, 82vw);
+  }
+
+  .polaroid img {
+    height: min(260px, 70vw);
+  }
+}
