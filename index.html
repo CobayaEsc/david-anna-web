@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090807">
+  <title>David & Anna</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23090807'/%3E%3Cpath d='M32 52s-20-11.7-20-27c0-6.1 4.8-11 10.8-11 3.8 0 7.2 2 9.2 5.1C34 16 37.4 14 41.2 14 47.2 14 52 18.9 52 25c0 15.3-20 27-20 27z' fill='%23d9b56f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=pendientes-2">
+</head>
+<body>
+  <div class="ambient ambient-uno" aria-hidden="true"></div>
+  <div class="ambient ambient-dos" aria-hidden="true"></div>
+  <div id="constelacionFondo" class="constellation-layer" aria-hidden="true"></div>
+  <div class="candle-glow" aria-hidden="true"></div>
+
+  <section id="pantalla-login" class="cover-screen">
+    <div class="cover-inner">
+      <div class="cover-copy">
+        <h1>David & Anna</h1>
+        <div class="hero-heart" aria-hidden="true">♥</div>
+        <p class="since">Desde el 28/08/2024</p>
+        <div class="hero-separator" aria-hidden="true">
+          <span></span>
+          <b>♥</b>
+          <span></span>
+        </div>
+        <div class="hero-actions">
+          <button id="entrarHistoria" class="primary-button story-button" type="button">
+            Entrar a nuestra historia
+            <span class="outline-heart" aria-hidden="true">♡</span>
+          </button>
+          <button id="loginGoogle" class="google-button" type="button">
+            <span class="google-mark" aria-hidden="true">G</span>
+            Continuar con Google
+          </button>
+        </div>
+        <p id="mensajeAuth" class="auth-message" aria-live="polite"></p>
+      </div>
+      <p class="frame-note" aria-hidden="true">Tú y yo.<br>Nuestra historia<br>favorita.</p>
+
+      <div class="memory-frame" aria-hidden="true">
+        <div class="memory-line"></div>
+        <div class="memory-card card-a">
+          <span>28</span>
+          <small>agosto</small>
+        </div>
+        <div class="memory-card card-b">
+          <span>∞</span>
+          <small>nosotros</small>
+        </div>
+        <div class="memory-heart">♥</div>
+      </div>
+    </div>
+  </section>
+
+  <main id="zonaPrivada" class="private-shell oculta">
+    <header class="app-topbar">
+      <div class="brand-block">
+        <h2>David & Anna</h2>
+        <div id="pulsoVivo" class="live-pulse idle" aria-live="polite">
+          <span aria-hidden="true">&hearts;</span>
+          <small id="pulsoTexto">Esperando señales</small>
+        </div>
+      </div>
+      <div class="session-box">
+        <span id="usuarioActivo">Sesión privada</span>
+        <button id="modoVela" class="ghost-button candle-toggle" type="button" aria-pressed="false">Vela</button>
+        <button class="ghost-button top-edit" type="button" data-open="pantalla-recuerdos">
+          <span aria-hidden="true">✎</span>
+          Editar
+        </button>
+        <button id="cerrarSesion" class="ghost-button" type="button">Salir</button>
+      </div>
+    </header>
+
+    <div id="celebracionAniversario" class="anniversary-banner oculta" aria-live="polite">
+      <span class="anniversary-heart" aria-hidden="true">&hearts;</span>
+      <div>
+        <p class="anniversary-kicker">Fecha especial</p>
+        <h3 id="celebracionTitulo">Hoy toca celebrarnos</h3>
+        <p id="celebracionTexto">Desde el 28/08/2024, cada día cuenta.</p>
+        <small id="celebracionDetalle">David & Anna</small>
+      </div>
+    </div>
+
+    <section id="menuPrincipal" class="menu-principal">
+      <div class="menu-board">
+        <div class="menu-main">
+          <div class="section-heading">
+            <p>Elegid un recuerdo, una carta o un plan para hoy.</p>
+            <h2>Nuestra historia, ordenada con cariño</h2>
+          </div>
+
+          <div class="menu-grid">
+            <button class="menu-card" type="button" data-open="pantalla-tiempo">
+              <span class="card-icon icon-clock" aria-hidden="true"></span>
+              <span>Tiempo juntos</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-fotos">
+              <span class="card-icon icon-photo" aria-hidden="true"></span>
+              <span>Fotos nuestras</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-recuerdos">
+              <span class="card-icon icon-heart" aria-hidden="true"></span>
+              <span>Recuerdos compartidos</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-valora-anna">
+              <span class="card-icon icon-heart" aria-hidden="true"></span>
+              <span>David valora de Anna</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-valora-david">
+              <span class="card-icon icon-heart" aria-hidden="true"></span>
+              <span>Anna valora de David</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-no-digo">
+              <span class="card-icon icon-message" aria-hidden="true"></span>
+              <span>Cosas que no te digo suficiente</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-viajes">
+              <span class="card-icon icon-map" aria-hidden="true"></span>
+              <span>Mapa de futuros viajes</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-timeline">
+              <span class="card-icon icon-calendar" aria-hidden="true"></span>
+              <span>Línea temporal</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-lugares">
+              <span class="card-icon icon-pin" aria-hidden="true"></span>
+              <span>Lugares importantes</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-playlist">
+              <span class="card-icon icon-music" aria-hidden="true"></span>
+              <span>Nuestra playlist</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-ruleta">
+              <span class="card-icon icon-wheel" aria-hidden="true"></span>
+              <span>Ruleta de planes</span>
+            </button>
+            <button class="menu-card" type="button" data-open="pantalla-suenos">
+              <span class="card-icon icon-dream" aria-hidden="true"></span>
+              <span>Nuestros sueños</span>
+            </button>
+          </div>
+
+          <button class="menu-wide-card" type="button" data-open="pantalla-planes-pendientes">
+            <span class="card-icon icon-pending" aria-hidden="true"></span>
+            <span>
+              <strong>Planes pendientes de hacer</strong>
+              <small>Ideas que ya nos debemos, sin tener que dejarlas a la suerte.</small>
+            </span>
+            <b aria-hidden="true">&hearts;</b>
+          </button>
+
+          <div class="menu-quote">
+            <span aria-hidden="true"></span>
+            <p>No es contar los días, es hacer que los días cuenten.</p>
+            <span aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <aside class="menu-sidebar" aria-label="Resumen de nuestra web">
+          <div class="side-panel">
+            <div class="side-panel-top">
+              <h3>Recuerdo destacado</h3>
+              <span aria-hidden="true">♥</span>
+            </div>
+            <article class="featured-memory" aria-live="polite">
+              <p class="featured-kicker">Recuerdo del día</p>
+              <h4 id="destacadoTitulo">Esperando recuerdos</h4>
+              <p id="destacadoTexto">Cuando guardéis recuerdos, aquí aparecerá uno distinto cada día.</p>
+              <div class="featured-countdown">
+                <span id="destacadoAutor">David & Anna</span>
+                <strong id="destacadoCuenta">Cambia en --:--:--</strong>
+              </div>
+              <button class="primary-button compact" type="button" data-open="pantalla-recuerdos">Añadir recuerdos</button>
+            </article>
+          </div>
+
+          <div class="side-panel">
+            <div class="side-panel-top">
+              <h3>Estado de hoy</h3>
+              <span aria-hidden="true">&hearts;</span>
+            </div>
+            <div id="listaEstadosAnimo" class="mood-list" aria-live="polite"></div>
+            <div id="botonesEstadoAnimo" class="mood-actions" aria-label="Elegir estado de animo"></div>
+          </div>
+
+          <div class="side-panel">
+            <div class="side-panel-top">
+              <h3>Galería rápida</h3>
+              <button class="icon-button" type="button" data-open="pantalla-fotos" aria-label="Editar galería">✎</button>
+            </div>
+            <div id="galeriaRapida" class="quick-gallery oculta">
+              <img data-src="imagenes/foto1.jpg" alt="Foto nuestra 1">
+              <img data-src="imagenes/foto2.jpg" alt="Foto nuestra 2">
+              <img data-src="imagenes/foto3.jpg" alt="Foto nuestra 3">
+            </div>
+            <img id="galeriaPreview" class="gallery-preview" src="imagenes/galeria-polaroid-preview.png" alt="Vista previa romántica de galería polaroid">
+            <button class="gallery-link" type="button" data-open="pantalla-fotos">
+              Ver todas las fotos
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pantalla-tiempo" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Desde el 28/08/2024</p>
+          <h2>Tiempo juntos</h2>
+        </div>
+      </div>
+      <div class="time-panel">
+        <p id="tiempoFrase" class="time-phrase">Calculando nuestro tiempo...</p>
+        <div id="tiempoContador" class="time-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="pantalla-fotos" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Fotos locales en la carpeta imagenes</p>
+          <h2>Fotos nuestras</h2>
+        </div>
+      </div>
+      <div id="galeriaFotos" class="gallery-polaroid">
+        <figure class="polaroid">
+          <img data-src="imagenes/foto1.jpg" alt="Foto nuestra 1" loading="lazy">
+          <figcaption>Foto 1</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <img data-src="imagenes/foto2.jpg" alt="Foto nuestra 2" loading="lazy">
+          <figcaption>Foto 2</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <img data-src="imagenes/foto3.jpg" alt="Foto nuestra 3" loading="lazy">
+          <figcaption>Foto 3</figcaption>
+        </figure>
+      </div>
+      <p id="fotosVacio" class="soft-note oculta">
+        Añadid vuestras fotos como imagenes/foto1.jpg, imagenes/foto2.jpg e imagenes/foto3.jpg.
+      </p>
+    </section>
+
+    <section id="pantalla-recuerdos" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Guardado en Firestore</p>
+          <h2>Recuerdos compartidos</h2>
+        </div>
+      </div>
+      <form id="formRecuerdo" class="editor-form">
+        <label for="recuerdoTexto">Nuevo recuerdo</label>
+        <textarea id="recuerdoTexto" rows="4" maxlength="700" placeholder="Escribid un recuerdo que queráis conservar..." required></textarea>
+        <button id="btnRecuerdo" class="primary-button compact" type="submit">Guardar recuerdo</button>
+      </form>
+      <div id="listaRecuerdos" class="items-grid"></div>
+    </section>
+
+    <section id="pantalla-valora-anna" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Escrito por David</p>
+          <h2>David valora de Anna</h2>
+        </div>
+      </div>
+      <form id="formValoraAnna" class="editor-form">
+        <label for="valorAnnaTexto">Algo que David valora de Anna</label>
+        <textarea id="valorAnnaTexto" rows="4" maxlength="700" placeholder="Por ejemplo: la forma en que me calma..." required></textarea>
+        <button id="btnValoraAnna" class="primary-button compact" type="submit">Guardar</button>
+      </form>
+      <div id="listaValoraAnna" class="items-grid"></div>
+    </section>
+
+    <section id="pantalla-valora-david" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Escrito por Anna</p>
+          <h2>Anna valora de David</h2>
+        </div>
+      </div>
+      <form id="formValoraDavid" class="editor-form">
+        <label for="valorDavidTexto">Algo que Anna valora de David</label>
+        <textarea id="valorDavidTexto" rows="4" maxlength="700" placeholder="Por ejemplo: la forma en que me cuida..." required></textarea>
+        <button id="btnValoraDavid" class="primary-button compact" type="submit">Guardar</button>
+      </form>
+      <div id="listaValoraDavid" class="items-grid"></div>
+    </section>
+
+    <section id="pantalla-no-digo" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Colección Firestore: secretos</p>
+          <h2>Cosas que no te digo suficiente</h2>
+        </div>
+      </div>
+      <form id="formSecreto" class="editor-form">
+        <label for="secretoTexto">Frase corta o pensamiento sincero</label>
+        <textarea id="secretoTexto" rows="3" maxlength="500" placeholder="Hay cosas que siento y quiero que queden aquí..." required></textarea>
+        <button id="btnSecreto" class="primary-button compact" type="submit">Guardar pensamiento</button>
+      </form>
+      <div id="listaSecretos" class="items-grid"></div>
+    </section>
+
+    <section id="pantalla-timeline" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Fechas importantes</p>
+          <h2>Línea temporal</h2>
+        </div>
+      </div>
+      <form id="formTimeline" class="editor-form inline-form">
+        <div>
+          <label for="timelineFecha">Fecha</label>
+          <input id="timelineFecha" type="date" required>
+        </div>
+        <div>
+          <label for="timelineTexto">Recuerdo</label>
+          <textarea id="timelineTexto" rows="4" maxlength="900" placeholder="Qué pasó ese día..." required></textarea>
+        </div>
+        <button id="btnTimeline" class="primary-button compact" type="submit">Guardar evento</button>
+      </form>
+      <div id="listaTimeline" class="timeline-list"></div>
+    </section>
+
+    <section id="pantalla-lugares" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Sitios que significan algo</p>
+          <h2>Lugares importantes</h2>
+        </div>
+      </div>
+      <form id="formLugar" class="editor-form">
+        <label for="lugarTexto">Lugar importante</label>
+        <textarea id="lugarTexto" rows="3" maxlength="500" placeholder="Un lugar, una ciudad, un banco, una calle..." required></textarea>
+        <button id="btnLugar" class="primary-button compact" type="submit">Guardar lugar</button>
+      </form>
+      <div id="listaLugares" class="items-grid"></div>
+    </section>
+
+    <section id="pantalla-suenos" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Sueños por construir</p>
+          <h2>Nuestros sueños</h2>
+        </div>
+      </div>
+
+      <div class="dream-column">
+        <h3>Sueños juntos</h3>
+        <form id="formSueno" class="editor-form">
+          <label for="suenoTitulo">Sueño</label>
+          <input id="suenoTitulo" type="text" maxlength="120" placeholder="Vivir juntos, adoptar una rutina bonita, construir algo nuestro..." required>
+          <label for="suenoTexto">Por qué importa</label>
+          <textarea id="suenoTexto" rows="4" maxlength="900" placeholder="Qué significa este sueño para vosotros..." required></textarea>
+          <div class="inline-form">
+            <div>
+              <label for="suenoEstado">Estado</label>
+              <select id="suenoEstado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="En camino">En camino</option>
+                <option value="Cumplido">Cumplido</option>
+              </select>
+            </div>
+            <div>
+              <label for="suenoProgreso">Progreso</label>
+              <input id="suenoProgreso" type="number" min="0" max="100" step="5" value="0">
+            </div>
+          </div>
+          <button id="btnSueno" class="primary-button compact" type="submit">Guardar sueño</button>
+        </form>
+        <div id="listaSuenos" class="dream-list"></div>
+      </div>
+    </section>
+
+    <section id="pantalla-viajes" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Lugares que queremos vivir juntos</p>
+          <h2>Mapa de futuros viajes</h2>
+        </div>
+      </div>
+      <div class="dream-column">
+        <div class="map-panel">
+          <div id="mapaViajes" class="travel-map" aria-label="Mapa interactivo de futuros viajes"></div>
+          <p id="mapaViajesEstado" class="soft-note">Pulsa en el mapa para colocar el pin del viaje.</p>
+        </div>
+        <form id="formViaje" class="editor-form">
+          <label for="viajeLugar">Lugar</label>
+          <input id="viajeLugar" type="text" maxlength="120" placeholder="París, Roma, un pueblo con luces, una playa..." required>
+          <label for="viajeNota">Detalle</label>
+          <textarea id="viajeNota" rows="4" maxlength="800" placeholder="Qué haríais allí, cuándo os gustaría ir, por qué os llama..." required></textarea>
+          <label for="viajeEstado">Estado</label>
+          <select id="viajeEstado">
+            <option value="Soñado">Soñado</option>
+            <option value="Planeando">Planeando</option>
+            <option value="Visitado">Visitado</option>
+          </select>
+          <input id="viajeLat" type="hidden">
+          <input id="viajeLng" type="hidden">
+          <button id="btnViaje" class="primary-button compact" type="submit">Guardar viaje</button>
+        </form>
+        <div id="listaViajes" class="travel-list"></div>
+      </div>
+    </section>
+
+    <section id="pantalla-playlist" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Un enlace, muchas canciones</p>
+          <h2>Nuestra playlist</h2>
+        </div>
+      </div>
+      <div class="playlist-panel">
+        <div>
+          <h3>La banda sonora de lo nuestro</h3>
+          <p>Para ponerla cuando queráis volver a un momento, o crear uno nuevo.</p>
+          <a class="primary-button compact" href="https://open.spotify.com/playlist/5ILab7XiOMSlGz2kSQVBfN" target="_blank" rel="noopener">
+            Abrir playlist
+          </a>
+        </div>
+        <div class="qr-box">
+          <img id="spotifyQr" data-src="imagenes/spotify-qr.png" alt="QR de la playlist de Spotify" loading="lazy">
+          <p id="qrVacio" class="soft-note oculta">Añadid el QR como imagenes/spotify-qr.png.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pantalla-ruleta" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Colección Firestore: ruleta</p>
+          <h2>Ruleta de planes</h2>
+        </div>
+      </div>
+      <form id="formRuleta" class="editor-form">
+        <label for="planTexto">Nuevo plan</label>
+        <input id="planTexto" type="text" maxlength="120" placeholder="Cena, paseo, peli, escapada..." required>
+        <button id="btnRuletaGuardar" class="primary-button compact" type="submit">Guardar plan</button>
+      </form>
+      <div class="wheel-layout">
+        <div class="wheel-zone" aria-label="Ruleta de planes">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div id="ruletaRueda" class="wheel">
+            <span>♥</span>
+          </div>
+          <button id="girarRuleta" class="primary-button compact" type="button">Girar ruleta</button>
+          <p id="resultadoRuleta" class="winner-text" aria-live="polite">Añadid planes y girad la ruleta.</p>
+        </div>
+        <div>
+          <h3>Planes disponibles</h3>
+          <div id="listaRuleta" class="legend-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pantalla-planes-pendientes" class="pantalla oculta">
+      <div class="screen-header">
+        <button class="back-button volver-menu" type="button">Volver</button>
+        <div>
+          <p>Lista compartida</p>
+          <h2>Planes pendientes de hacer</h2>
+        </div>
+      </div>
+      <form id="formPlanPendiente" class="editor-form">
+        <label for="planPendienteTitulo">Plan</label>
+        <input id="planPendienteTitulo" type="text" maxlength="120" placeholder="Cena pendiente, escapada, tarde de peli..." required>
+        <label for="planPendienteTexto">Detalle</label>
+        <textarea id="planPendienteTexto" rows="4" maxlength="800" placeholder="Que hay que preparar, por que apetece, cuando podria ser..." required></textarea>
+        <div class="inline-form">
+          <div>
+            <label for="planPendientePrioridad">Prioridad</label>
+            <select id="planPendientePrioridad">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+          <div>
+            <label for="planPendienteEstado">Estado</label>
+            <select id="planPendienteEstado">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En marcha">En marcha</option>
+              <option value="Hecho">Hecho</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnPlanPendiente" class="primary-button compact" type="submit">Guardar plan pendiente</button>
+      </form>
+      <div id="listaPlanesPendientes" class="pending-list"></div>
+    </section>
+  </main>
+
+  <div id="secretoNosotros" class="secret-overlay oculta" role="dialog" aria-modal="true" aria-labelledby="secretoTitulo">
+    <div class="secret-card">
+      <button id="cerrarSecreto" class="secret-close" type="button" aria-label="Cerrar secreto">×</button>
+      <p class="secret-kicker">Rincón secreto</p>
+      <h2 id="secretoTitulo">Solo nosotros sabemos llegar aquí</h2>
+      <p id="fraseSecreta" class="secret-text">Hay lugares que no salen en el mapa, pero existen igual.</p>
+      <button id="otraFraseSecreta" class="primary-button compact" type="button">Otra señal</button>
+    </div>
+  </div>
+
+  <div id="mensajeScrollFinal" class="scroll-secret oculta" aria-live="polite">
+    P.D.: si has llegado hasta aquí, ven a darme un beso.
+  </div>
+
+  <div id="toast" class="toast oculta" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js?v=pendientes-2"></script>
+</body>
+</html>
