@@ -47,7 +47,7 @@ const COLECCIONES = {
   estadosAnimo: "estadosAnimo"
 };
 
-const FECHA_INICIO = new Date(2024, 7, 28, 0, 0, 0);
+const FECHA_INICIO = new Date(2024, 8, 10, 0, 0, 0);
 const MS_DIA = 24 * 60 * 60 * 1000;
 const COLORES_RULETA = ["#d9b56f", "#2f7d58", "#8d6f3c", "#73b88d", "#f3d998", "#4f8f6b", "#b79253", "#21553e"];
 
@@ -563,8 +563,8 @@ function obtenerCelebracionDeHoy(fecha) {
       id: `anos-${anos}-${fechaId}`,
       titulo: anos === 1 ? "Hoy cumplimos 1 año" : `Hoy cumplimos ${anos} años`,
       texto: anos === 1
-        ? "Un año entero desde aquel 28/08/2024. Y aun así, esto acaba de empezar."
-        : `${anos} años desde aquel 28/08/2024. Seguimos eligiéndonos, día a día.`,
+        ? "Un año entero desde aquel 10/09/2024. Y aun así, esto acaba de empezar."
+        : `${anos} años desde aquel 10/09/2024. Seguimos eligiéndonos, día a día.`,
       detalle: `${dias} días de David & Anna.`
     };
   }
@@ -574,7 +574,7 @@ function obtenerCelebracionDeHoy(fecha) {
       id: `dias-${dias}-${fechaId}`,
       titulo: `Hoy son ${dias} días de nosotros`,
       texto: "Un número redondo para recordar que todo esto también se construye en días pequeños.",
-      detalle: "Desde el 28/08/2024."
+      detalle: "Desde el 10/09/2024."
     };
   }
 
